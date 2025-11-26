@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  collabora:
+    # Use stable version instead of latest
+    image: collabora/code:23.05.5.1.1
+    container_name: collabora-online
+    ports:
+      - "9980:9980"
+    environment:
+      - domain=.*
+      - username=admin
+      - password=admin123
+      - aliasgroup1=http://localhost:3000
+      - extra_params=--o:ssl.enable=false --o:ssl.termination=true --o:net.frame_ancestors=*
+    restart: unless-stopped
+    cap_add:
+      - MKNOD
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

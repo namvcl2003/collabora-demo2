@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  collabora:
+    image: collabora/code:latest
+    container_name: collabora-online
+    ports:
+      - "9980:9980"
+    environment:
+      - domain=localhost
+      - username=admin
+      - password=admin123
+      # Allow WOPI from host.docker.internal (Docker's special hostname for host machine)
+      - extra_params=--o:ssl.enable=false --o:net.frame_ancestors=http://localhost:3000 --o:storage.wopi.host[0]=host.docker.internal
+    restart: unless-stopped
+    cap_add:
+      - MKNOD
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
